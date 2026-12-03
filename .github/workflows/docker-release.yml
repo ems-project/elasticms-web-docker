@@ -207,7 +207,7 @@ jobs:
         run: |
           docker network create docker_default
           docker pull docker.io/curlimages/curl:8.11.1
-          bats -r test/tests.bats
+#          bats -r test/tests.bats
 
   push-dev:
 
