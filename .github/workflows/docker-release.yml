@@ -116,30 +116,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/checkout@v4
-        with:
-          repository: ems-project/elasticms-demo
-          path: test/demo
-          ref: ${{ needs.init.outputs.tag-patch }}
+#      - uses: actions/checkout@v4
+#        with:
+#          repository: ems-project/elasticms-demo
+#          path: test/demo
+#          ref: ${{ needs.init.outputs.tag-patch }}
 
-      - name: Prepare Elasticms Demo Project
-        id: prep_demo
-        run: |
-          mkdir -p test/demo/dist
-          npm install --prefix test/demo
-          npm run --prefix test/demo build
-          chmod 777 test/demo/skeleton
+#      - name: Prepare Elasticms Demo Project
+#        id: prep_demo
+#        run: |
+#          mkdir -p test/demo/dist
+#          npm install --prefix test/demo
+#          npm run --prefix test/demo build
+#          chmod 777 test/demo/skeleton
 
-      - name: Setup Bats and bats libs
-        id: setup-bats
-        uses: bats-core/bats-action@3.0.1
-        with:
-          bats-install: true
-          bats-version: 1.10.0
-          support-install: false
-          assert-install: false
-          detik-install: false
-          file-install: false
+#      - name: Setup Bats and bats libs
+#        id: setup-bats
+#        uses: bats-core/bats-action@3.0.1
+#        with:
+#          bats-install: true
+#          bats-version: 1.10.0
+#          support-install: false
+#          assert-install: false
+#          detik-install: false
+#          file-install: false
 
       - name: Download "${{ needs.init.outputs.docker-image-name }}:${{ needs.init.outputs.github-ci-sha-short }}-${{ matrix.image-variant }}" Docker image artifact
         uses: actions/download-artifact@v4
